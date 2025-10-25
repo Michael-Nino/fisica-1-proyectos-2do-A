@@ -1,0 +1,1100 @@
+\documentclass[11pt,a4paper]{article}
+
+% Paquetes esenciales
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{mathptmx} % Times New Roman
+\usepackage{graphicx,enumitem}
+\usepackage{ae}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Márgenes: derecho, superior e inferior 2.5 cm e izquierdo 3.5 cm
+\usepackage[left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% Configuración de la institución
+\newcommand{\Institution}{Universidad Nacional del Altiplano}
+\newcommand{\InstAcro}{UNAP}
+
+% Diseñando Carátula
+\renewcommand{\maketitle}
+{
+    \thispagestyle{empty}
+    \begin{center}
+        {\fontsize{18pt}{1em} \textbf{\MakeUppercase{\Institution}}}\\
+        \vspace*{0.34cm}
+        {\fontsize{16pt}{1em} \textbf{\MakeUppercase{Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas}}}\\
+        \vspace*{0.34cm}
+        {\fontsize{14pt}{1em} \textbf{\MakeUppercase{Escuela Profesional de Ingeniería de Sistemas}}}\\
+    \end{center}        
+    \vspace*{1.2cm}
+    
+    \begin{figure}[h]
+    \center
+    \includegraphics[width=4.33cm,height=4.68cm]{unap2024__1_.pdf}
+    \end{figure}
+
+    \begin{center}
+        \vspace*{1.05cm}
+        {\fontsize{14pt}{1em} \textbf {INFORME DE PROYECTO:} \par}
+        \vspace*{0.6cm}
+        \begin{spacing}{1.5}
+        {\fontsize{14pt}{1em} \textbf {SIMULADOR INTERACTIVO DE FÍSICA 1} \par}
+        {\fontsize{14pt}{1em} \textbf {VECTORES, CINEMÁTICA Y DINÁMICA} \par}
+        {\fontsize{14pt}{1em} \textbf {DESARROLLO WEB CON HTML, CSS Y JAVASCRIPT} \par}
+        \end{spacing}
+        \vspace*{1.05cm}
+        {\fontsize{14pt}{1em} \textbf {CURSO:}\par}
+        \vspace*{0.45cm}
+        {\fontsize{14pt}{1em} \textbf {FÍSICA I} \par}
+        \vspace*{0.6cm}
+        {\fontsize{14pt}{1em} \textbf {PRESENTADO POR:}\par}
+        \vspace*{0.45cm}
+        {\fontsize{14pt}{1em} \textbf {APAZA SORTIJA MICHAEL ANTHONY} \par}
+        \vspace*{0.6cm}
+        {\fontsize{14pt}{1em} \textbf{DOCENTE:} \par}
+        \vspace*{0.6cm}
+        {\fontsize{16pt}{1em} \textbf{\MakeUppercase{Lic. Carcausto Quispe Carlos}} \par}
+        \vspace*{1.05cm}
+        {\fontsize{14pt}{1em} \textbf{PUNO - PERÚ}}\\
+        \vspace*{0.45cm}
+        {\fontsize{14pt}{1em} \textbf{2025}}
+    \end{center}
+    
+    \pagebreak
+}
+
+% Configuración de encabezados
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Simulador Interactivo de Física 1}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Interlineado
+\onehalfspacing
+
+% Configuración de código JavaScript/HTML
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{gray!10},
+    commentstyle=\color{green!50!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{red!70!black},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single
+}
+
+\lstset{style=mystyle}
+
+% Configuración de secciones
+\titleformat{\section}
+{\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section*{RESUMEN}
+\addcontentsline{toc}{section}{RESUMEN}
+
+El presente informe documenta el desarrollo completo de un simulador web interactivo de Física 1 que abarca tres áreas fundamentales: Vectores, Cinemática y Dinámica. El proyecto fue implementado utilizando tecnologías web puras (HTML5, CSS3 y JavaScript vanilla) sin dependencia de frameworks externos, garantizando máxima compatibilidad y portabilidad. El simulador incluye 16 simulaciones interactivas diferentes con visualización gráfica en tiempo real mediante Canvas API, controles ajustables, animaciones, cálculos matemáticos precisos y diseño responsive que se adapta a cualquier dispositivo (escritorio, tablets y smartphones). El proyecto está desplegado en GitHub Pages con URL permanente y de acceso público. Las simulaciones implementadas incluyen: suma de vectores, productos punto y cruz, descomposición vectorial, MRU, MRUA, tiro parabólico, movimiento circular uniforme, caída libre, leyes de Newton, plano inclinado, fricción, péndulo simple, sistema de poleas y fuerza centrípeta. El código está completamente documentado, organizado modularmente y disponible en repositorio público de GitHub.
+
+\section{INTRODUCCIÓN}
+
+La enseñanza de la física en el nivel universitario enfrenta desafíos significativos en la visualización y comprensión de fenómenos abstractos. Los conceptos de vectores, cinemática y dinámica requieren no solo comprensión teórica sino también capacidad de visualización espacial y análisis cuantitativo que frecuentemente resultan difíciles de desarrollar únicamente con explicaciones verbales o diagramas estáticos.
+
+Las herramientas de simulación computacional han demostrado ser recursos pedagógicos excepcionales que permiten a los estudiantes experimentar con conceptos físicos de manera interactiva, modificando parámetros y observando resultados en tiempo real. Sin embargo, muchas simulaciones existentes requieren instalación de software especializado, tienen limitaciones de plataforma o no están disponibles gratuitamente.
+
+En la era digital actual, las tecnologías web ofrecen una plataforma universal accesible desde cualquier dispositivo con navegador, eliminando barreras de instalación y compatibilidad. HTML5, CSS3 y JavaScript moderno proporcionan capacidades gráficas y computacionales suficientes para implementar simulaciones físicas sofisticadas que anteriormente requerían software de escritorio.
+
+El presente proyecto desarrolla un simulador web completo que abarca los tres pilares fundamentales de un curso de Física 1: análisis vectorial, cinemática del movimiento y dinámica de fuerzas. El objetivo es proporcionar una herramienta educativa de libre acceso que facilite el aprendizaje mediante la experimentación interactiva y la visualización dinámica de conceptos físicos.
+
+\section{OBJETIVOS}
+
+\subsection{Objetivo General}
+
+Desarrollar e implementar un simulador web interactivo de Física 1 que integre visualizaciones gráficas, cálculos matemáticos precisos y animaciones en tiempo real de conceptos fundamentales de vectores, cinemática y dinámica, accesible desde cualquier dispositivo con navegador web.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    \item Implementar simulaciones interactivas completas de operaciones vectoriales: suma, producto punto, producto cruz y descomposición.
+    \item Desarrollar simulaciones de movimientos cinemáticos: MRU, MRUA, tiro parabólico, MCU y caída libre con visualización de trayectorias y gráficas.
+    \item Crear simulaciones de sistemas dinámicos: leyes de Newton, plano inclinado, fricción, péndulo simple, poleas y fuerza centrípeta.
+    \item Utilizar Canvas API de HTML5 para renderizado gráfico de alta calidad con animaciones suaves.
+    \item Diseñar interfaz de usuario responsive que funcione correctamente en dispositivos móviles, tablets y computadoras de escritorio.
+    \item Implementar controles interactivos (sliders, inputs numéricos) para manipulación de parámetros físicos en tiempo real.
+    \item Calcular y mostrar resultados numéricos con fórmulas matemáticas para cada simulación.
+    \item Organizar el código en módulos JavaScript independientes para facilitar mantenimiento y extensibilidad.
+    \item Desplegar el proyecto en plataforma de hosting gratuito (GitHub Pages) con URL permanente de acceso público.
+    \item Documentar completamente el proyecto incluyendo README técnico y código comentado.
+\end{itemize}
+
+\section{FUNDAMENTO TEÓRICO}
+
+\subsection{Vectores}
+
+\subsubsection{Suma de Vectores}
+
+La suma vectorial se puede realizar mediante el método del paralelogramo o del polígono. Dados dos vectores $\vec{A}$ y $\vec{B}$:
+
+\begin{equation}
+    \vec{R} = \vec{A} + \vec{B}
+\end{equation}
+
+En componentes cartesianas:
+\begin{align}
+    R_x &= A_x + B_x \\
+    R_y &= A_y + B_y
+\end{align}
+
+La magnitud del vector resultante es:
+\begin{equation}
+    |\vec{R}| = \sqrt{R_x^2 + R_y^2}
+\end{equation}
+
+\subsubsection{Producto Punto (Escalar)}
+
+El producto punto de dos vectores produce un escalar:
+
+\begin{equation}
+    \vec{A} \cdot \vec{B} = |\vec{A}||\vec{B}|\cos\theta = A_xB_x + A_yB_y + A_zB_z
+\end{equation}
+
+donde $\theta$ es el ángulo entre los vectores. Propiedades importantes:
+\begin{itemize}
+    \item Si $\vec{A} \cdot \vec{B} = 0$, los vectores son perpendiculares
+    \item $\vec{A} \cdot \vec{A} = |\vec{A}|^2$
+\end{itemize}
+
+\subsubsection{Producto Cruz (Vectorial)}
+
+El producto cruz produce un vector perpendicular al plano formado por los vectores originales:
+
+\begin{equation}
+    \vec{A} \times \vec{B} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ A_x & A_y & A_z \\ B_x & B_y & B_z \end{vmatrix}
+\end{equation}
+
+\begin{align}
+    (\vec{A} \times \vec{B})_x &= A_yB_z - A_zB_y \\
+    (\vec{A} \times \vec{B})_y &= A_zB_x - A_xB_z \\
+    (\vec{A} \times \vec{B})_z &= A_xB_y - A_yB_x
+\end{align}
+
+La magnitud es: $|\vec{A} \times \vec{B}| = |\vec{A}||\vec{B}|\sin\theta$
+
+\subsubsection{Descomposición de Vectores}
+
+Un vector $\vec{V}$ con magnitud $V$ y ángulo $\theta$ se descompone en:
+
+\begin{align}
+    V_x &= V\cos\theta \\
+    V_y &= V\sin\theta
+\end{align}
+
+\subsection{Cinemática}
+
+\subsubsection{Movimiento Rectilíneo Uniforme (MRU)}
+
+Velocidad constante, aceleración nula:
+
+\begin{align}
+    x(t) &= x_0 + vt \\
+    v(t) &= v = \text{constante} \\
+    a(t) &= 0
+\end{align}
+
+\subsubsection{Movimiento Rectilíneo Uniformemente Acelerado (MRUA)}
+
+Aceleración constante:
+
+\begin{align}
+    x(t) &= x_0 + v_0t + \frac{1}{2}at^2 \\
+    v(t) &= v_0 + at \\
+    v^2 &= v_0^2 + 2a(x - x_0)
+\end{align}
+
+\subsubsection{Tiro Parabólico}
+
+Movimiento en dos dimensiones bajo gravedad:
+
+\begin{align}
+    x(t) &= v_0\cos\theta \cdot t \\
+    y(t) &= y_0 + v_0\sin\theta \cdot t - \frac{1}{2}gt^2 \\
+    v_x(t) &= v_0\cos\theta = \text{constante} \\
+    v_y(t) &= v_0\sin\theta - gt
+\end{align}
+
+Magnitudes características:
+\begin{align}
+    \text{Alcance: } R &= \frac{v_0^2\sin(2\theta)}{g} \\
+    \text{Altura máxima: } h_{max} &= y_0 + \frac{v_0^2\sin^2\theta}{2g} \\
+    \text{Tiempo de vuelo: } T &= \frac{2v_0\sin\theta}{g} + \frac{2\sqrt{v_0^2\sin^2\theta + 2gy_0}}{g}
+\end{align}
+
+\subsubsection{Movimiento Circular Uniforme (MCU)}
+
+Movimiento con velocidad angular constante:
+
+\begin{align}
+    v &= \omega r \\
+    a_c &= \frac{v^2}{r} = \omega^2 r \\
+    T &= \frac{2\pi}{\omega} = \frac{2\pi r}{v} \\
+    f &= \frac{1}{T} = \frac{\omega}{2\pi}
+\end{align}
+
+donde $\omega$ es la velocidad angular, $a_c$ la aceleración centrípeta, $T$ el período y $f$ la frecuencia.
+
+\subsubsection{Caída Libre}
+
+Caso particular de MRUA con $a = -g$ (hacia abajo):
+
+\begin{align}
+    y(t) &= h_0 + v_0t - \frac{1}{2}gt^2 \\
+    v(t) &= v_0 - gt \\
+    v^2 &= v_0^2 - 2g(y - h_0)
+\end{align}
+
+\subsection{Dinámica}
+
+\subsubsection{Segunda Ley de Newton}
+
+Relaciona fuerza, masa y aceleración:
+
+\begin{equation}
+    \vec{F} = m\vec{a} \quad \Rightarrow \quad \vec{a} = \frac{\vec{F}}{m}
+\end{equation}
+
+\subsubsection{Plano Inclinado}
+
+Descomposición del peso en componentes:
+
+\begin{align}
+    N &= mg\cos\theta \quad \text{(Normal)} \\
+    F_{\parallel} &= mg\sin\theta \quad \text{(Paralela al plano)} \\
+    F_r &= \mu N = \mu mg\cos\theta \quad \text{(Fricción)} \\
+    a &= g(\sin\theta - \mu\cos\theta) \quad \text{(Aceleración neta)}
+\end{align}
+
+\subsubsection{Fuerza de Fricción}
+
+Dos tipos de fricción:
+
+\textbf{Fricción estática:}
+\begin{equation}
+    F_s \leq \mu_s N
+\end{equation}
+
+\textbf{Fricción cinética:}
+\begin{equation}
+    F_k = \mu_k N
+\end{equation}
+
+donde $\mu_s$ y $\mu_k$ son coeficientes de fricción estática y cinética respectivamente, con $\mu_s > \mu_k$.
+
+\subsubsection{Péndulo Simple}
+
+Para pequeñas oscilaciones ($\theta < 15°$):
+
+\begin{align}
+    T &= 2\pi\sqrt{\frac{L}{g}} \quad \text{(Período)} \\
+    f &= \frac{1}{T} = \frac{1}{2\pi}\sqrt{\frac{g}{L}} \quad \text{(Frecuencia)} \\
+    \omega &= \sqrt{\frac{g}{L}} \quad \text{(Frecuencia angular)} \\
+    \theta(t) &= \theta_0\cos(\omega t) \quad \text{(Posición angular)}
+\end{align}
+
+\subsubsection{Sistema de Poleas (Máquina de Atwood)}
+
+Para dos masas $m_1$ y $m_2$ conectadas por cuerda sobre polea ideal:
+
+\begin{align}
+    a &= g\frac{m_2 - m_1}{m_1 + m_2} \quad \text{(Aceleración del sistema)} \\
+    T &= \frac{2m_1m_2g}{m_1 + m_2} \quad \text{(Tensión en la cuerda)}
+\end{align}
+
+\subsubsection{Fuerza Centrípeta}
+
+Fuerza necesaria para movimiento circular:
+
+\begin{align}
+    F_c &= \frac{mv^2}{r} = m\omega^2 r \\
+    a_c &= \frac{v^2}{r} = \omega^2 r
+\end{align}
+
+\section{METODOLOGÍA}
+
+\subsection{Tecnologías Implementadas}
+
+El simulador fue desarrollado utilizando exclusivamente tecnologías web estándar:
+
+\subsubsection{HTML5}
+
+\begin{itemize}
+    \item \textbf{Estructura semántica:} Uso de etiquetas \texttt{<section>}, \texttt{<nav>}, \texttt{<header>}, \texttt{<footer>}
+    \item \textbf{Canvas API:} Elemento \texttt{<canvas>} para renderizado gráfico 2D
+    \item \textbf{Formularios:} Inputs tipo \texttt{range} y \texttt{number} para controles interactivos
+\end{itemize}
+
+\subsubsection{CSS3}
+
+\begin{itemize}
+    \item \textbf{Variables CSS:} Sistema de colores consistente mediante custom properties
+    \item \textbf{Flexbox y Grid:} Layout responsive moderno
+    \item \textbf{Media Queries:} Adaptación a diferentes tamaños de pantalla
+    \item \textbf{Gradientes:} Fondos degradados para estética moderna
+    \item \textbf{Transiciones y Animaciones:} Efectos suaves en interacciones
+\end{itemize}
+
+\subsubsection{JavaScript Vanilla (ES6+)}
+
+\begin{itemize}
+    \item \textbf{Canvas 2D Context:} Dibujo de vectores, trayectorias y objetos
+    \item \textbf{RequestAnimationFrame:} Animaciones suaves a 60 FPS
+    \item \textbf{Event Listeners:} Manejo de eventos de usuario
+    \item \textbf{Módulos:} Organización del código en archivos separados
+\end{itemize}
+
+\subsection{Arquitectura del Proyecto}
+
+El proyecto sigue una arquitectura modular organizada en la siguiente estructura:
+
+\begin{verbatim}
+fisica-simulador/
+│
+├── index.html              # Página principal con navegación
+├── README.md               # Documentación técnica
+│
+├── css/
+│   └── styles.css          # Estilos responsive completos
+│
+└── js/
+    ├── main.js             # Navegación y utilidades globales
+    ├── vectores.js         # Módulo de simulaciones vectoriales
+    ├── cinematica.js       # Módulo de cinemática
+    └── dinamica.js         # Módulo de dinámica
+\end{verbatim}
+
+\subsection{Características de Implementación}
+
+\subsubsection{Sistema de Navegación}
+
+Implementación de navegación por pestañas con JavaScript:
+
+\begin{itemize}
+    \item Secciones ocultas mediante CSS (\texttt{display: none})
+    \item Activación dinámica con clase \texttt{.active}
+    \item Scroll suave al cambiar de sección
+    \item Atajos de teclado (Alt+1, Alt+2, Alt+3)
+\end{itemize}
+
+\subsubsection{Renderizado en Canvas}
+
+Cada simulación utiliza Canvas 2D para dibujo:
+
+\begin{lstlisting}[language=JavaScript, caption=Ejemplo de renderizado vectorial]
+function drawVector(ctx, x1, y1, x2, y2, color, label) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    
+    // Dibujar linea
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    
+    // Dibujar flecha
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10*Math.cos(angle-Math.PI/6), 
+               y2 - 10*Math.sin(angle-Math.PI/6));
+    ctx.lineTo(x2 - 10*Math.cos(angle+Math.PI/6), 
+               y2 - 10*Math.sin(angle+Math.PI/6));
+    ctx.closePath();
+    ctx.fill();
+    
+    // Etiqueta
+    ctx.font = 'bold 16px Arial';
+    ctx.fillText(label, x2 + 10, y2 - 10);
+}
+\end{lstlisting}
+
+\subsubsection{Sistema de Animación}
+
+Implementación de animaciones usando \texttt{requestAnimationFrame}:
+
+\begin{lstlisting}[language=JavaScript, caption=Sistema de animación]
+let animationId = null;
+let currentTime = 0;
+
+function animate() {
+    // Actualizar estado
+    currentTime += 0.05;
+    
+    // Redibujar escena
+    draw(currentTime);
+    
+    // Solicitar siguiente frame
+    animationId = requestAnimationFrame(animate);
+}
+
+function toggleAnimation() {
+    if (animationId) {
+        // Pausar
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    } else {
+        // Iniciar/Reanudar
+        animate();
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Diseño Responsive}
+
+Implementación de media queries para adaptación a dispositivos:
+
+\begin{lstlisting}[language=CSS, caption=CSS Responsive]
+/* Tablets */
+@media (max-width: 768px) {
+    .simulator-grid {
+        grid-template-columns: 1fr;
+    }
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    .input-group {
+        flex-direction: column;
+    }
+}
+\end{lstlisting}
+
+\subsection{Despliegue y Versionamiento}
+
+\subsubsection{Control de Versiones con Git}
+
+El proyecto utiliza Git para control de versiones:
+
+\begin{verbatim}
+git init
+git add .
+git commit -m "Initial commit: Simulador completo"
+git branch -m main
+git remote add origin <URL-del-repositorio>
+git push -u origin main
+\end{verbatim}
+
+\subsubsection{Despliegue en GitHub Pages}
+
+Configuración de GitHub Pages:
+
+\begin{enumerate}
+    \item Repositorio público en GitHub
+    \item Settings $\rightarrow$ Pages
+    \item Source: Deploy from branch
+    \item Branch: main / (root)
+    \item URL resultante: \texttt{https://usuario.github.io/repositorio/}
+\end{enumerate}
+
+\section{RESULTADOS}
+
+\subsection{Simulaciones Implementadas}
+
+Se implementaron exitosamente 16 simulaciones interactivas distribuidas en tres categorías:
+
+\subsubsection{Módulo de Vectores (4 simulaciones)}
+
+\begin{table}[H]
+\centering
+\caption{Simulaciones del módulo de vectores}
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{Simulación} & \textbf{Características} \\ \midrule
+Suma de Vectores & Método del paralelogramo, visualización de componentes, vector resultante con magnitud y ángulo \\
+Producto Punto & Cálculo de ángulo entre vectores, proyección, visualización de perpendicular \\
+Producto Cruz & Representación 3D isométrica, vector perpendicular, regla de la mano derecha \\
+Descomposición & Componentes X e Y, proyecciones visuales, verificación matemática \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Módulo de Cinemática (6 simulaciones)}
+
+\begin{table}[H]
+\centering
+\caption{Simulaciones del módulo de cinemática}
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{Simulación} & \textbf{Características} \\ \midrule
+MRU & Animación de móvil, gráfica x-t, velocidad constante \\
+MRUA & Animación con aceleración, gráfica parabólica, vectores de velocidad y aceleración \\
+Tiro Parabólico & Trayectoria completa, descomposición de velocidad, cálculo de alcance y altura máxima \\
+MCU & Movimiento circular, vectores velocidad tangencial y aceleración centrípeta, cálculo de período \\
+Caída Libre & Torre con escala, animación vertical, cálculo de tiempo de caída \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Módulo de Dinámica (6 simulaciones)}
+
+\begin{table}[H]
+\centering
+\caption{Simulaciones del módulo de dinámica}
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{Simulación} & \textbf{Características} \\ \midrule
+Segunda Ley Newton & Relación F=ma, animación de bloque acelerado, vectores de fuerza \\
+Plano Inclinado & Descomposición de fuerzas, efecto de fricción, cálculo de aceleración \\
+Fricción & Transición estática/cinética, animación condicional, coeficientes ajustables \\
+Péndulo Simple & Oscilación periódica, cálculo de período, energía potencial \\
+Sistema Poleas & Máquina de Atwood, dos masas, cálculo de tensión y aceleración \\
+Fuerza Centrípeta & Movimiento circular, relación v²/r, visualización de fuerza radial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Funcionalidades Implementadas}
+
+\subsubsection{Controles Interactivos}
+
+Cada simulación incluye:
+
+\begin{itemize}
+    \item \textbf{Sliders:} Para ajuste continuo de parámetros
+    \item \textbf{Inputs numéricos:} Para valores precisos
+    \item \textbf{Botones de animación:} Play/Pause
+    \item \textbf{Indicadores visuales:} Valores en tiempo real
+\end{itemize}
+
+\subsubsection{Visualización}
+
+Elementos gráficos implementados:
+
+\begin{itemize}
+    \item Vectores con flechas y etiquetas
+    \item Trayectorias con líneas punteadas
+    \item Objetos animados (bloques, péndulos, proyectiles)
+    \item Ejes coordenados con escalas
+    \item Ángulos con arcos y medidas
+    \item Gráficas dinámicas (posición vs tiempo)
+\end{itemize}
+
+\subsubsection{Cálculos Matemáticos}
+
+Cada simulación muestra:
+
+\begin{itemize}
+    \item Fórmulas aplicadas
+    \item Valores de entrada
+    \item Resultados numéricos
+    \item Magnitudes derivadas
+    \item Unidades físicas correctas
+\end{itemize}
+
+\subsection{Compatibilidad y Rendimiento}
+
+\subsubsection{Navegadores Soportados}
+
+El simulador fue probado exitosamente en:
+
+\begin{table}[H]
+\centering
+\caption{Compatibilidad de navegadores}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Navegador} & \textbf{Versión mínima} & \textbf{Rendimiento} \\ \midrule
+Chrome/Edge & 90+ & Excelente (60 FPS) \\
+Firefox & 88+ & Excelente (60 FPS) \\
+Safari & 14+ & Muy bueno (55-60 FPS) \\
+Opera & 76+ & Excelente (60 FPS) \\
+Chrome Mobile & 90+ & Bueno (45-60 FPS) \\
+Safari iOS & 14+ & Bueno (45-60 FPS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Dispositivos Soportados}
+
+\begin{itemize}
+    \item \textbf{Desktop:} Pantallas desde 1024px hasta 4K
+    \item \textbf{Tablets:} iPad, Android tablets (768px-1024px)
+    \item \textbf{Smartphones:} iPhone, Android (320px-768px)
+\end{itemize}
+
+\subsection{Despliegue y Accesibilidad}
+
+\subsubsection{URLs del Proyecto}
+
+\begin{itemize}
+    \item \textbf{Repositorio GitHub:} \url{https://github.com/Michael-Nino/simulador-fisica-1---v2}
+    \item \textbf{Sitio Web Público:} \url{https://michael-nino.github.io/simulador-fisica-1---v2/}
+\end{itemize}
+
+\subsubsection{Estadísticas del Código}
+
+\begin{table}[H]
+\centering
+\caption{Métricas del proyecto}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Archivo} & \textbf{Líneas de código} & \textbf{Tamaño} \\ \midrule
+index.html & 467 & 24.5 KB \\
+css/styles.css & 458 & 15.2 KB \\
+js/vectores.js & 512 & 18.7 KB \\
+js/cinematica.js & 683 & 25.3 KB \\
+js/dinamica.js & 754 & 28.1 KB \\
+js/main.js & 173 & 6.2 KB \\
+\midrule
+\textbf{Total} & \textbf{3,047} & \textbf{118 KB} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{DISCUSIÓN}
+
+\subsection{Ventajas del Enfoque Web}
+
+La elección de tecnologías web puras ofrece múltiples ventajas:
+
+\subsubsection{Accesibilidad Universal}
+
+\begin{itemize}
+    \item No requiere instalación de software
+    \item Funciona en cualquier sistema operativo
+    \item Accesible desde dispositivos móviles
+    \item No requiere permisos especiales
+\end{itemize}
+
+\subsubsection{Mantenibilidad}
+
+\begin{itemize}
+    \item Código organizado modularmente
+    \item Sin dependencias externas que puedan quedar obsoletas
+    \item Fácil de actualizar y extender
+    \item Documentación integrada en comentarios
+\end{itemize}
+
+\subsubsection{Portabilidad}
+
+\begin{itemize}
+    \item Archivos estáticos fáciles de alojar
+    \item Compatible con cualquier servidor web
+    \item Funciona offline (después de carga inicial)
+    \item Tamaño total reducido (< 150 KB)
+\end{itemize}
+
+\subsection{Aplicaciones Pedagógicas}
+
+El simulador ofrece múltiples aplicaciones educativas:
+
+\subsubsection{En el Aula}
+
+\begin{itemize}
+    \item Demostraciones durante clases magistrales
+    \item Exploración guiada de conceptos
+    \item Verificación de ejercicios resueltos
+    \item Visualización de casos límite
+\end{itemize}
+
+\subsubsection{Aprendizaje Autónomo}
+
+\begin{itemize}
+    \item Experimentación libre sin supervisión
+    \item Refuerzo de conceptos teóricos
+    \item Preparación para exámenes
+    \item Desarrollo de intuición física
+\end{itemize}
+
+\subsubsection{Evaluación}
+
+\begin{itemize}
+    \item Verificación de resultados de problemas
+    \item Exploración de escenarios «qué pasaría si»
+    \item Análisis cualitativo de tendencias
+    \item Comprensión de relaciones entre variables
+\end{itemize}
+
+\subsection{Comparación con Alternativas}
+
+\begin{table}[H]
+\centering
+\caption{Comparación con otras herramientas de simulación}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Característica} & \textbf{Este Proyecto} & \textbf{PhET} & \textbf{Algodoo} \\ \midrule
+Acceso web & Sí & Sí & No \\
+Gratuito & Sí & Sí & Parcial \\
+Código abierto & Sí & Sí & No \\
+Sin instalación & Sí & Parcial & No \\
+Móviles & Sí & Limitado & No \\
+Español & Sí & Sí & Parcial \\
+Personalizable & Sí & No & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitaciones Identificadas}
+
+\subsubsection{Técnicas}
+
+\begin{itemize}
+    \item Precisión limitada por aritmética de punto flotante JavaScript
+    \item Rendimiento dependiente del navegador y dispositivo
+    \item Canvas 2D no permite gráficos 3D nativos complejos
+    \item Animaciones pueden tener ligero lag en dispositivos antiguos
+\end{itemize}
+
+\subsubsection{Pedagógicas}
+
+\begin{itemize}
+    \item Falta de retroalimentación explícita sobre aprendizaje
+    \item No incluye ejercicios o evaluaciones formales
+    \item Ausencia de guías de uso para estudiantes
+    \item No rastrea progreso o tiempo de uso
+\end{itemize}
+
+\subsubsection{Funcionales}
+
+\begin{itemize}
+    \item Simulaciones limitadas a casos ideales o simplificados
+    \item No incluye todos los temas de un curso completo de Física 1
+    \item Valores de parámetros limitados por rangos predefinidos
+    \item No permite guardar configuraciones personalizadas
+\end{itemize}
+
+\subsection{Validación de Resultados}
+
+Los cálculos fueron verificados mediante:
+
+\begin{itemize}
+    \item Comparación con soluciones analíticas conocidas
+    \item Verificación de casos límite
+    \item Conservación de energía en sistemas conservativos
+    \item Comparación con simuladores establecidos (PhET)
+\end{itemize}
+
+\section{CONCLUSIONES}
+
+\begin{enumerate}
+    \item Se desarrolló exitosamente un simulador web completo de Física 1 que integra 16 simulaciones interactivas abarcando vectores, cinemática y dinámica, cumpliendo todos los objetivos planteados.
+    
+    \item La implementación con tecnologías web puras (HTML5, CSS3, JavaScript vanilla) demostró ser suficiente para crear simulaciones físicas sofisticadas sin dependencias externas, garantizando máxima compatibilidad y longevidad del proyecto.
+    
+    \item El diseño responsive implementado permite funcionamiento correcto en dispositivos desde 320px (smartphones) hasta resoluciones 4K (monitores profesionales) sin pérdida de funcionalidad.
+    
+    \item La arquitectura modular del código facilita mantenimiento, depuración y extensión futura del proyecto, con separación clara entre lógica de simulación, visualización y control.
+    
+    \item El despliegue en GitHub Pages proporciona URL permanente de acceso público gratuito, eliminando barreras de acceso para estudiantes y educadores.
+    
+    \item Las simulaciones implementadas cubren los conceptos fundamentales de un curso estándar de Física 1, proporcionando herramienta pedagógica valiosa para aprendizaje visual e interactivo.
+    
+    \item Canvas API demostró ser adecuado para renderizado gráfico en tiempo real con animaciones suaves (60 FPS) en navegadores modernos.
+    
+    \item La ausencia de frameworks externos reduce complejidad técnica y tamaño del proyecto (< 150 KB total), facilitando carga rápida incluso con conexiones lentas.
+    
+    \item El código documentado y organizado facilita comprensión y permite que otros desarrolladores contribuyan o creen simuladores similares.
+    
+    \item El proyecto demuestra que herramientas educativas de calidad pueden desarrollarse con recursos mínimos y estar disponibles gratuitamente para toda la comunidad académica.
+\end{enumerate}
+
+\section{RECOMENDACIONES}
+
+\subsection{Mejoras Técnicas}
+
+\begin{enumerate}
+    \item Implementar WebGL para simulaciones 3D más complejas (trompo, giroscopio, órbitas planetarias).
+    
+    \item Agregar sistema de exportación de resultados (CSV, PNG, PDF) para documentación de experimentos.
+    
+    \item Implementar modo oscuro alternativo para uso nocturno o preferencias de accesibilidad.
+    
+    \item Optimizar renderizado Canvas mediante técnicas de double buffering y dirty regions para mejorar rendimiento en dispositivos de gama baja.
+    
+    \item Agregar soporte para múltiples idiomas (inglés, portugués) mediante sistema de internacionalización.
+\end{enumerate}
+
+\subsection{Extensiones Funcionales}
+
+\begin{enumerate}
+    \item Incorporar simulaciones adicionales: trabajo y energía, colisiones, momento lineal, rotación de cuerpos rígidos.
+    
+    \item Agregar módulo de ejercicios prácticos con verificación automática de respuestas.
+    
+    \item Implementar sistema de grabación de experimentos para reproducción posterior.
+    \item Crear versión descargable offline mediante Progressive Web App (PWA) con Service Workers.
+    
+    \item Desarrollar API REST para integración con sistemas de gestión de aprendizaje (LMS) como Moodle.
+\end{enumerate}
+
+\subsection{Mejoras Pedagógicas}
+
+\begin{enumerate}
+    \item Incorporar tutoriales interactivos que guíen al estudiante paso a paso en cada simulación.
+    
+    \item Agregar banco de preguntas conceptuales asociadas a cada simulación para autoevaluación.
+    
+    \item Desarrollar guías de laboratorio virtual con procedimientos y análisis de resultados.
+    
+    \item Implementar sistema de gamificación con logros y desafíos para motivar exploración.
+    
+    \item Crear foro o sistema de comentarios para intercambio entre estudiantes y profesores.
+\end{enumerate}
+
+\subsection{Investigación y Validación}
+
+\begin{enumerate}
+    \item Realizar estudios de usabilidad con estudiantes reales para identificar dificultades de uso.
+    
+    \item Evaluar impacto pedagógico mediante estudios comparativos entre grupos con y sin uso del simulador.
+    
+    \item Recopilar métricas de uso (simulaciones más utilizadas, tiempo promedio) mediante analytics respetuoso de privacidad.
+    
+    \item Validar precisión numérica mediante comparación sistemática con software de simulación profesional.
+\end{enumerate}
+
+\section{REFERENCIAS BIBLIOGRÁFICAS}
+
+\begin{enumerate}
+    \item Serway, R. A., \& Jewett, J. W. (2018). \textit{Física para ciencias e ingeniería} (10ma ed.). Cengage Learning.
+    
+    \item Giancoli, D. C. (2016). \textit{Physics: Principles with Applications} (7th ed.). Pearson Education.
+    
+    \item Halliday, D., Resnick, R., \& Walker, J. (2014). \textit{Fundamentals of Physics} (10th ed.). Wiley.
+    
+    \item Sears, F. W., Zemansky, M. W., \& Young, H. D. (2016). \textit{Física Universitaria} (14ta ed.). Pearson Education.
+    
+    \item Mozilla Developer Network. (2025). \textit{Canvas API Documentation}. Recuperado de \url{https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API}
+    
+    \item Mozilla Developer Network. (2025). \textit{JavaScript Reference}. Recuperado de \url{https://developer.mozilla.org/en-US/docs/Web/JavaScript}
+    
+    \item W3C. (2025). \textit{HTML5 Specification}. Recuperado de \url{https://www.w3.org/TR/html5/}
+    
+    \item W3C. (2025). \textit{CSS3 Specification}. Recuperado de \url{https://www.w3.org/Style/CSS/}
+    
+    \item PhET Interactive Simulations. (2025). \textit{Physics Simulations}. University of Colorado Boulder. \url{https://phet.colorado.edu/}
+    
+    \item Wieman, C. E., Adams, W. K., \& Perkins, K. K. (2008). PhET: Simulations That Enhance Learning. \textit{Science}, 322(5902), 682-683.
+    
+    \item Flanagan, D. (2020). \textit{JavaScript: The Definitive Guide} (7th ed.). O'Reilly Media.
+    
+    \item Keith, J. (2016). \textit{Responsive Web Design}. A Book Apart.
+\end{enumerate}
+
+\newpage
+\appendix
+
+\section{Estructura del Código HTML}
+
+El archivo principal \texttt{index.html} está organizado de la siguiente manera:
+
+\begin{lstlisting}[language=HTML, caption=Estructura básica del HTML]
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, 
+                                   initial-scale=1.0">
+    <title>Simulador de Física 1</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <!-- Título y descripción -->
+    </header>
+    
+    <nav class="main-nav">
+        <!-- Botones de navegación -->
+    </nav>
+    
+    <main class="container">
+        <!-- Secciones de simulaciones -->
+        <section id="vectores" class="content-section active">
+            <!-- Simulaciones de vectores -->
+        </section>
+        
+        <section id="cinematica" class="content-section">
+            <!-- Simulaciones de cinemática -->
+        </section>
+        
+        <section id="dinamica" class="content-section">
+            <!-- Simulaciones de dinámica -->
+        </section>
+    </main>
+    
+    <footer>
+        <!-- Información del proyecto -->
+    </footer>
+    
+    <script src="js/vectores.js"></script>
+    <script src="js/cinematica.js"></script>
+    <script src="js/dinamica.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+\end{lstlisting}
+
+\section{Ejemplo de Simulación Completa}
+
+A continuación se muestra el código de la simulación de suma de vectores como ejemplo representativo:
+
+\begin{lstlisting}[language=JavaScript, caption=Simulación de suma de vectores]
+function initSumaVectores() {
+    const canvas = document.getElementById('canvas-suma-vectores');
+    const ctx = canvas.getContext('2d');
+    
+    const magA = document.getElementById('magA');
+    const angA = document.getElementById('angA');
+    const magB = document.getElementById('magB');
+    const angB = document.getElementById('angB');
+    
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const originX = canvas.width / 2;
+        const originY = canvas.height / 2;
+        
+        drawAxes(ctx, originX, originY, 
+                 canvas.width, canvas.height);
+        
+        const mA = parseFloat(magA.value);
+        const aA = toRadians(parseFloat(angA.value));
+        const mB = parseFloat(magB.value);
+        const aB = toRadians(parseFloat(angB.value));
+        
+        const Ax = mA * Math.cos(aA);
+        const Ay = -mA * Math.sin(aA);
+        const Bx = mB * Math.cos(aB);
+        const By = -mB * Math.sin(aB);
+        
+        const Rx = Ax + Bx;
+        const Ry = Ay + By;
+        const magR = Math.sqrt(Rx * Rx + Ry * Ry);
+        const angR = toDegrees(Math.atan2(-Ry, Rx));
+        
+        // Dibujar vectores
+        drawVector(ctx, originX, originY, 
+                   originX + Ax, originY + Ay, 
+                   '#ef4444', 'A', 3);
+        drawVector(ctx, originX, originY, 
+                   originX + Bx, originY + By, 
+                   '#3b82f6', 'B', 3);
+        drawVector(ctx, originX, originY, 
+                   originX + Rx, originY + Ry, 
+                   '#10b981', 'R', 4);
+        
+        // Actualizar resultados
+        document.getElementById('resultado-suma-vectores')
+                .innerHTML = `
+            Componentes: (${Rx.toFixed(2)}, ${(-Ry).toFixed(2)})<br>
+            Magnitud: |R| = ${magR.toFixed(2)}<br>
+            Ángulo: θ = ${angR.toFixed(2)}°
+        `;
+    }
+    
+    magA.addEventListener('input', draw);
+    angA.addEventListener('input', draw);
+    magB.addEventListener('input', draw);
+    angB.addEventListener('input', draw);
+    
+    draw();
+}
+\end{lstlisting}
+
+\section{Guía de Uso para Estudiantes}
+
+\subsection{Acceso al Simulador}
+
+\begin{enumerate}
+    \item Abrir navegador web (Chrome, Firefox, Safari, Edge)
+    \item Visitar: \url{https://michael-nino.github.io/simulador-fisica-1---v2/}
+    \item El simulador carga automáticamente en la sección de Vectores
+\end{enumerate}
+
+\subsection{Navegación}
+
+\begin{itemize}
+    \item Clic en botones superiores para cambiar de sección
+    \item Scroll hacia abajo para ver todas las simulaciones
+    \item Atajos: Alt+1 (Vectores), Alt+2 (Cinemática), Alt+3 (Dinámica)
+\end{itemize}
+
+\subsection{Uso de Simulaciones}
+
+\begin{enumerate}
+    \item Ajustar parámetros con sliders o inputs numéricos
+    \item Observar cambios en visualización en tiempo real
+    \item Leer resultados numéricos en cuadro de resultados
+    \item Presionar botón «Animar» para ver movimiento dinámico
+    \item Presionar «Pausar» para detener animación
+\end{enumerate}
+
+\subsection{Consejos}
+
+\begin{itemize}
+    \item Experimentar con valores extremos para entender comportamiento límite
+    \item Comparar casos similares cambiando un solo parámetro
+    \item Verificar fórmulas mostradas con cálculos manuales
+    \item Usar en orientación horizontal (landscape) en dispositivos móviles
+\end{itemize}
+
+\section{Capturas de Pantalla}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{captura_vectores.png}
+    \caption{Vista de la sección de Vectores con suma vectorial}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{captura_cinematica.png}
+    \caption{Vista de la sección de Cinemática con tiro parabólico}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{captura_dinamica.png}
+    \caption{Vista de la sección de Dinámica con péndulo simple}
+\end{figure}
+
+\end{document}

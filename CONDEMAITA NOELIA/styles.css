@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #7c3aed;
+    --accent-color: #06b6d4;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #1e3a8a 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 2rem 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 120px;
+    z-index: 99;
+    backdrop-filter: blur(10px);
+}
+
+.nav-tabs .container {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid transparent;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* Main Content */
+main {
+    padding: 2rem 0 4rem;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
+    border-color: var(--primary-color);
+}
+
+.card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Visual Elements */
+.aircraft-visual,
+.car-visual,
+.cyclist-visual,
+.animal-visual,
+.building-visual {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.1) 0%, transparent 100%);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* SVG Styling */
+.aircraft-svg,
+.car-svg,
+.animal-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.animal-visual {
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 50%, transparent 100%);
+}
+
+/* Aircraft Shapes */
+.aircraft-shape {
+    width: 80%;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    position: relative;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.5);
+    animation: float 3s ease-in-out infinite;
+}
+
+.aircraft-shape.boeing {
+    clip-path: polygon(0% 50%, 10% 40%, 40% 40%, 45% 30%, 55% 30%, 60% 40%, 90% 40%, 100% 50%, 90% 60%, 60% 60%, 55% 70%, 45% 70%, 40% 60%, 10% 60%);
+}
+
+.aircraft-shape.airbus {
+    clip-path: polygon(0% 50%, 15% 35%, 40% 35%, 45% 25%, 55% 25%, 60% 35%, 85% 35%, 100% 50%, 85% 65%, 60% 65%, 55% 75%, 45% 75%, 40% 65%, 15% 65%);
+}
+
+.aircraft-shape.fighter {
+    clip-path: polygon(0% 50%, 20% 45%, 30% 30%, 45% 35%, 50% 20%, 55% 35%, 70% 30%, 80% 45%, 100% 50%, 80% 55%, 70% 70%, 55% 65%, 50% 80%, 45% 65%, 30% 70%, 20% 55%);
+}
+
+/* Car Shapes */
+.car-shape {
+    width: 80%;
+    height: 50px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.5);
+}
+
+.car-shape.f1 {
+    clip-path: polygon(0% 60%, 10% 50%, 15% 30%, 25% 20%, 40% 20%, 60% 20%, 75% 20%, 85% 30%, 90% 50%, 100% 60%, 95% 70%, 85% 80%, 75% 85%, 25% 85%, 15% 80%, 5% 70%);
+}
+
+.car-shape.tesla {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.car-shape.bugatti {
+    clip-path: polygon(5% 65%, 15% 45%, 20% 35%, 30% 30%, 70% 30%, 80% 35%, 85% 45%, 95% 65%, 90% 75%, 80% 85%, 70% 90%, 30% 90%, 20% 85%, 10% 75%);
+}
+
+/* Cyclist Shapes */
+.cyclist-shape {
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--warning-color), #fb923c);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5);
+}
+
+.cyclist-shape.upright {
+    clip-path: polygon(40% 0%, 60% 0%, 65% 30%, 80% 50%, 85% 70%, 80% 85%, 70% 100%, 30% 100%, 20% 85%, 15% 70%, 20% 50%, 35% 30%);
+}
+
+.cyclist-shape.aero {
+    clip-path: polygon(35% 20%, 65% 20%, 80% 35%, 95% 60%, 95% 80%, 85% 95%, 70% 100%, 30% 100%, 15% 95%, 5% 80%, 5% 60%, 20% 35%);
+}
+
+.cyclist-shape.tt {
+    clip-path: polygon(30% 25%, 70% 25%, 90% 40%, 100% 65%, 95% 85%, 80% 98%, 65% 100%, 35% 100%, 20% 98%, 5% 85%, 0% 65%, 10% 40%);
+}
+
+/* Building Shapes */
+.building-shape {
+    width: 60px;
+    background: linear-gradient(135deg, var(--secondary-color), #a855f7);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+}
+
+.building-shape.burj {
+    height: 100px;
+    clip-path: polygon(35% 0%, 65% 0%, 60% 30%, 55% 60%, 50% 100%, 50% 100%, 45% 60%, 40% 30%);
+}
+
+.building-shape.square {
+    height: 90px;
+    clip-path: polygon(30% 0%, 70% 0%, 70% 100%, 30% 100%);
+}
+
+.building-shape.gherkin {
+    height: 90px;
+    clip-path: polygon(45% 0%, 55% 0%, 70% 20%, 75% 50%, 70% 80%, 55% 100%, 45% 100%, 30% 80%, 25% 50%, 30% 20%);
+    border-radius: 40%;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Specs */
+.specs {
+    margin-bottom: 1.5rem;
+}
+
+.specs p {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.1);
+    font-size: 0.95rem;
+}
+
+.specs strong {
+    color: var(--accent-color);
+}
+
+/* Buttons */
+.calc-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calc-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+}
+
+.calc-btn:active {
+    transform: scale(0.98);
+}
+
+/* Results */
+.result,
+.result-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(6, 182, 212, 0.1);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 4px;
+    display: none;
+}
+
+.result.show,
+.result-box.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.result p,
+.result-box p {
+    margin: 0.5rem 0;
+}
+
+.result strong {
+    color: var(--success-color);
+}
+
+/* Info Box */
+.info-box {
+    background: rgba(124, 58, 237, 0.1);
+    border: 2px solid var(--secondary-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+.info-box h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.info-box ul {
+    list-style-position: inside;
+    color: var(--text-secondary);
+}
+
+.info-box li {
+    padding: 0.5rem 0;
+    padding-left: 1rem;
+}
+
+/* Calculator Section */
+.calculator-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.calc-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.calc-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.formula {
+    background: rgba(6, 182, 212, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-group small {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Concepts Grid */
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.concept {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.concept h4 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.concept p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.concept ul {
+    list-style-position: inside;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.concept li {
+    padding: 0.2rem 0;
+}
+
+/* Footer */
+footer {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+footer p {
+    color: var(--text-secondary);
+    margin: 0.5rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-container {
+        grid-template-columns: 1fr;
+    }
+
+    .concepts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-tabs .container {
+        gap: 0.5rem;
+    }
+
+    .tab-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}

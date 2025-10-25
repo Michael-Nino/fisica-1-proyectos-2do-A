@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Física</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .menu-btn {
+      background: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: #667eea;
+      transition: all 0.3s;
+    }
+    .menu-btn:hover { transform: translateY(-3px); }
+    .menu-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .content {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      display: none;
+    }
+    .content.active { display: block; }
+    .section-title {
+      color: #667eea;
+      font-size: 24px;
+      margin: 20px 0 15px 0;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+    .formula-card {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    .formula-card h3 {
+      color: #764ba2;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .formula {
+      font-family: monospace;
+      background: white;
+      padding: 8px;
+      border-radius: 5px;
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .description {
+      color: #666;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    .simulator {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    canvas {
+      width: 100% !important;
+      height: 350px !important;
+      border-radius: 10px;
+      background: white;
+    }
+    .controls {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #667eea;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px 0;
+      color: #333;
+      font-size: 14px;
+    }
+    .value-display {
+      color: #764ba2;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { opacity: 0.9; }
+    .info-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: #e9ecef;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Simulador de Física Interactivo</h1>
+    
+    <div class="menu">
+      <button class="menu-btn active" onclick="showSection('vectores')">VECTORES</button>
+      <button class="menu-btn" onclick="showSection('cinematica')">CINEMÁTICA</button>
+      <button class="menu-btn" onclick="showSection('dinamica')">DINÁMICA</button>
+    </div>
+
+    <!-- VECTORES -->
+    <div id="vectores" class="content active">
+      <h2 class="section-title">VECTORES Y ESTÁTICA</h2>
+      
+      <div class="formula-card">
+        <h3>Suma de Vectores (componentes)</h3>
+        <div class="formula">Rₓ = ΣFₓ = ΣF·cos(θ)</div>
+        <div class="formula">Rᵧ = ΣFᵧ = ΣF·sin(θ)</div>
+        <div class="formula">R = √(Rₓ² + Rᵧ²)</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Condiciones de Equilibrio</h3>
+        <div class="formula">ΣFₓ = 0</div>
+        <div class="formula">ΣFᵧ = 0</div>
+        <div class="formula">ΣM = 0</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Descomposición de Fuerzas</h3>
+        <div class="formula">Fₓ = F · cos(θ)</div>
+        <div class="formula">Fᵧ = F · sin(θ)</div>
+      </div>
+
+      <div class="simulator">
+        <h3 style="color: #667eea;">Simulador de Vectores</h3>
+        <div id="vector-canvas"></div>
+        <div class="controls">
+          <label>Fuerza 1: <span class="value-display" id="f1-val">50 N</span></label>
+          <input type="range" id="f1" min="0" max="100" value="50">
+          
+          <label>Ángulo 1: <span class="value-display" id="a1-val">30°</span></label>
+          <input type="range" id="a1" min="0" max="360" value="30">
+          
+          <label>Fuerza 2: <span class="value-display" id="f2-val">40 N</span></label>
+          <input type="range" id="f2" min="0" max="100" value="40">
+          
+          <label>Ángulo 2: <span class="value-display" id="a2-val">120°</span></label>
+          <input type="range" id="a2" min="0" max="360" value="120">
+          
+          <div class="info-box">
+            <strong>Resultante:</strong> <span id="resultante">Cálculo...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CINEMATICA -->
+    <div id="cinematica" class="content">
+      <h2 class="section-title">CINEMÁTICA</h2>
+      
+      <div class="formula-card">
+        <h3>MRU - Movimiento Rectilíneo Uniforme</h3>
+        <div class="formula">v = d/t</div>
+        <div class="formula">d = v · t</div>
+        <div class="description">Velocidad constante</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>MRUA - Movimiento Uniformemente Acelerado</h3>
+        <div class="formula">v = v₀ + a·t</div>
+        <div class="formula">d = v₀·t + ½a·t²</div>
+        <div class="formula">v² = v₀² + 2a·d</div>
+        <div class="description">Aceleración constante</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Movimiento Parabólico</h3>
+        <div class="formula">vₓ = v₀·cos(θ)</div>
+        <div class="formula">vᵧ = v₀·sin(θ) - g·t</div>
+        <div class="formula">x = v₀·cos(θ)·t</div>
+        <div class="formula">y = v₀·sin(θ)·t - ½g·t²</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Valores Máximos Parabólico</h3>
+        <div class="formula">Alcance: R = v₀²·sin(2θ)/g</div>
+        <div class="formula">Altura: H = v₀²·sin²(θ)/(2g)</div>
+        <div class="formula">Tiempo: T = 2v₀·sin(θ)/g</div>
+      </div>
+
+      <div class="simulator">
+        <h3 style="color: #667eea;">Simulador Parabólico</h3>
+        <div id="parabolic-canvas"></div>
+        <div class="controls">
+          <label>Velocidad: <span class="value-display" id="v-val">30 m/s</span></label>
+          <input type="range" id="velocity" min="10" max="50" value="30">
+          
+          <label>Ángulo: <span class="value-display" id="ang-val">45°</span></label>
+          <input type="range" id="angle" min="0" max="90" value="45">
+          
+          <button onclick="launch()">Lanzar</button>
+          <button onclick="resetP()">Reiniciar</button>
+          
+          <div class="info-box">
+            <div><strong>Alcance:</strong> <span id="alcance">0 m</span></div>
+            <div><strong>Altura máxima:</strong> <span id="altura">0 m</span></div>
+            <div><strong>Tiempo:</strong> <span id="tiempo">0 s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DINAMICA -->
+    <div id="dinamica" class="content">
+      <h2 class="section-title">DINÁMICA</h2>
+      
+      <div class="formula-card">
+        <h3>Segunda Ley de Newton</h3>
+        <div class="formula">ΣF = m·a</div>
+        <div class="description">F: fuerza (N), m: masa (kg), a: aceleración (m/s²)</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Peso</h3>
+        <div class="formula">P = m·g</div>
+        <div class="description">g = 9.81 m/s²</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Fuerza de Rozamiento</h3>
+        <div class="formula">Fᵣ = μ·N</div>
+        <div class="description">μ: coeficiente de fricción, N: normal</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>🌀 Ley de Hooke (Resorte)</h3>
+        <div class="formula">F = -k·x</div>
+        <div class="description">k: constante, x: deformación</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Trabajo y Energía</h3>
+        <div class="formula">W = F·d·cos(θ)</div>
+        <div class="formula">Eᴄ = ½m·v²</div>
+        <div class="formula">Eₚ = m·g·h</div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Potencia</h3>
+        <div class="formula">P = W/t</div>
+        <div class="formula">P = F·v</div>
+      </div>
+
+      <div class="simulator">
+        <h3 style="color: #667eea;">Simulador de Fuerzas</h3>
+        <div id="force-canvas"></div>
+        <div class="controls">
+          <label>Masa: <span class="value-display" id="m-val">10 kg</span></label>
+          <input type="range" id="mass" min="5" max="50" value="10">
+          
+          <label>Fuerza: <span class="value-display" id="fz-val">50 N</span></label>
+          <input type="range" id="fuerza" min="0" max="200" value="50">
+          
+          <button onclick="startF()">Iniciar</button>
+          <button onclick="stopF()">Pausar</button>
+          <button onclick="resetF()">Reiniciar</button>
+          
+          <div class="info-box">
+            <div><strong>Aceleración:</strong> <span id="acel">0 m/s²</span></div>
+            <div><strong>Velocidad:</strong> <span id="vel">0 m/s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let vSketch, pSketch, fSketch;
+    let proj = {x:0, y:0, t:0, active:false};
+    let trail = [];
+    let forceData = {x:50, v:0, running:false};
+
+    // Cambiar sección
+    function showSection(sec) {
+      document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(sec).classList.add('active');
+      event.target.classList.add('active');
+      
+      if(sec === 'vectores' && !vSketch) initVector();
+      if(sec === 'cinematica' && !pSketch) initParabolic();
+      if(sec === 'dinamica' && !fSketch) initForce();
+    }
+
+    // VECTORES
+    function initVector() {
+      vSketch = new p5(s => {
+        s.setup = () => {
+          let c = s.createCanvas(600, 350);
+          c.parent('vector-canvas');
+        };
+        s.draw = () => {
+          s.background(245);
+          s.translate(s.width/2, s.height/2);
+          
+          let f1 = parseFloat(document.getElementById('f1').value);
+          let a1 = parseFloat(document.getElementById('a1').value) * Math.PI/180;
+          let f2 = parseFloat(document.getElementById('f2').value);
+          let a2 = parseFloat(document.getElementById('a2').value) * Math.PI/180;
+          
+          document.getElementById('f1-val').textContent = f1 + ' N';
+          document.getElementById('a1-val').textContent = Math.round(a1*180/Math.PI) + '°';
+          document.getElementById('f2-val').textContent = f2 + ' N';
+          document.getElementById('a2-val').textContent = Math.round(a2*180/Math.PI) + '°';
+          
+          let scale = 2;
+          
+          // Vector 1
+          s.stroke(255,0,0);
+          s.strokeWeight(3);
+          s.line(0,0, f1*Math.cos(a1)*scale, -f1*Math.sin(a1)*scale);
+          s.fill(255,0,0);
+          s.noStroke();
+          s.textSize(14);
+          s.text('F1', f1*Math.cos(a1)*scale+10, -f1*Math.sin(a1)*scale);
+          
+          // Vector 2
+          s.stroke(0,0,255);
+          s.strokeWeight(3);
+          s.line(0,0, f2*Math.cos(a2)*scale, -f2*Math.sin(a2)*scale);
+          s.fill(0,0,255);
+          s.noStroke();
+          s.text('F2', f2*Math.cos(a2)*scale+10, -f2*Math.sin(a2)*scale);
+          
+          // Resultante
+          let rx = f1*Math.cos(a1) + f2*Math.cos(a2);
+          let ry = f1*Math.sin(a1) + f2*Math.sin(a2);
+          let r = Math.sqrt(rx*rx + ry*ry);
+          let theta = Math.atan2(ry,rx)*180/Math.PI;
+          
+          s.stroke(0,200,0);
+          s.strokeWeight(4);
+          s.line(0,0, rx*scale, -ry*scale);
+          s.fill(0,200,0);
+          s.noStroke();
+          s.text('R', rx*scale+10, -ry*scale);
+          
+          document.getElementById('resultante').textContent = 
+            `R = ${r.toFixed(1)} N, θ = ${theta.toFixed(1)}°`;
+          
+          // Ejes
+          s.stroke(200);
+          s.strokeWeight(1);
+          s.line(-s.width/2,0, s.width/2,0);
+          s.line(0,-s.height/2, 0,s.height/2);
+        };
+      });
+    }
+
+    // PARABÓLICO
+    function initParabolic() {
+      pSketch = new p5(s => {
+        const g = 9.81;
+        s.setup = () => {
+          let c = s.createCanvas(600, 350);
+          c.parent('parabolic-canvas');
+        };
+        s.draw = () => {
+          s.background(232,236,239);
+          
+          // Suelo
+          s.stroke(74,47,15);
+          s.strokeWeight(4);
+          s.line(0, s.height-40, s.width, s.height-40);
+          
+          // Rastro
+          for(let i=0; i<trail.length-1; i++) {
+            s.stroke(0,100,255);
+            s.strokeWeight(2);
+            s.line(trail[i].x, trail[i].y, trail[i+1].x, trail[i+1].y);
+          }
+          
+          if(proj.active) {
+            let v0 = parseFloat(document.getElementById('velocity').value);
+            let ang = parseFloat(document.getElementById('angle').value)*Math.PI/180;
+            let vx = v0*Math.cos(ang);
+            let vy = v0*Math.sin(ang);
+            
+            proj.x = vx*proj.t;
+            proj.y = vy*proj.t - 0.5*g*proj.t*proj.t;
+            
+            if(proj.y >= 0 && proj.x*5 < s.width-50) {
+              let sx = proj.x*5 + 50;
+              let sy = s.height-40 - proj.y*5;
+              trail.push({x:sx, y:sy});
+              
+              s.fill(255,215,0);
+              s.noStroke();
+              s.ellipse(sx, sy, 15);
+              
+              proj.t += 0.016;
+            } else {
+              proj.active = false;
+            }
+          }
+          
+          updateVals();
+        };
+      });
+    }
+
+    function launch() {
+      proj = {x:0, y:0, t:0, active:true};
+      trail = [];
+    }
+
+    function resetP() {
+      proj = {x:0, y:0, t:0, active:false};
+      trail = [];
+    }
+
+    function updateVals() {
+      let v0 = parseFloat(document.getElementById('velocity').value);
+      let ang = parseFloat(document.getElementById('angle').value)*Math.PI/180;
+      let g = 9.81;
+      
+      document.getElementById('v-val').textContent = v0 + ' m/s';
+      document.getElementById('ang-val').textContent = Math.round(ang*180/Math.PI) + '°';
+      
+      let R = (v0*v0*Math.sin(2*ang))/g;
+      let H = (v0*v0*Math.sin(ang)*Math.sin(ang))/(2*g);
+      let T = (2*v0*Math.sin(ang))/g;
+      
+      document.getElementById('alcance').textContent = R.toFixed(2) + ' m';
+      document.getElementById('altura').textContent = H.toFixed(2) + ' m';
+      document.getElementById('tiempo').textContent = T.toFixed(2) + ' s';
+    }
+
+    // FUERZA
+    function initForce() {
+      fSketch = new p5(s => {
+        s.setup = () => {
+          let c = s.createCanvas(600, 350);
+          c.parent('force-canvas');
+        };
+        s.draw = () => {
+          s.background(240);
+          
+          let m = parseFloat(document.getElementById('mass').value);
+          let f = parseFloat(document.getElementById('fuerza').value);
+          
+          document.getElementById('m-val').textContent = m + ' kg';
+          document.getElementById('fz-val').textContent = f + ' N';
+          
+          let a = f/m;
+          document.getElementById('acel').textContent = a.toFixed(2) + ' m/s²';
+          
+          // Suelo
+          s.fill(100);
+          s.rect(0, s.height-50, s.width, 50);
+          
+          // Bloque
+          let size = Math.sqrt(m)*10;
+          s.fill(200,50,50);
+          s.stroke(100);
+          s.strokeWeight(2);
+          s.rect(forceData.x, s.height-50-size, size, size);
+          
+          if(forceData.running) {
+            forceData.v += a*0.016;
+            forceData.x += forceData.v*0.016;
+            if(forceData.x > s.width-size) {
+              forceData.x = s.width-size;
+              forceData.v = 0;
+            }
+          }
+          
+          document.getElementById('vel').textContent = forceData.v.toFixed(2) + ' m/s';
+          
+          // Flecha fuerza
+          s.stroke(0,0,255);
+          s.strokeWeight(3);
+          s.line(forceData.x+size, s.height-50-size/2, 
+                 forceData.x+size+f/2, s.height-50-size/2);
+        };
+      });
+    }
+
+    function startF() { forceData.running = true; }
+    function stopF() { forceData.running = false; }
+    function resetF() { forceData = {x:50, v:0, running:false}; }
+
+    // Iniciar primera simulación
+    initVector();
+  </script>
+</body>
+</html>
